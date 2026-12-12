@@ -113,6 +113,7 @@ import {
 import { isBrowserShellPermissionMode } from '@shared/chat/agent-permission-settings'
 import { permissionOptionsForRuntimeProvider } from '@renderer/features/chat/runtime/permission-options'
 import { debugProjectGitBranchSync } from '@renderer/features/project-git/debug/project-git-branch-sync-debug'
+import { getProjectLabel } from '@renderer/features/tabs/lib/project-label'
 import {
   newtabPresentationSeedWithRuntimePatch,
   presentationRuntimeForSelection,
@@ -532,11 +533,6 @@ function reviewDiffFilesForCommand(context: ChatFileChangeSummaryActionContext) 
     ...(typeof file.diffContent === 'string' ? { diffContent: file.diffContent } : {}),
     ...(typeof file.firstChangedLine === 'number' ? { firstChangedLine: file.firstChangedLine } : {}),
   }))
-}
-
-function getProjectLabel(projectPath: string): string {
-  const normalized = projectPath.replace(/[\\/]+$/, '')
-  return normalized.split(/[\\/]/).pop() || projectPath
 }
 
 function hasProjectAttachment(attachment: ChatProjectAttachment | null | undefined): boolean {

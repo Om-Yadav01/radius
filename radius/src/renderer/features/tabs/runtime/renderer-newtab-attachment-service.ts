@@ -26,6 +26,7 @@ import {
   type NewtabSelectRecentProjectRequest,
 } from '@renderer/features/tabs/internal-pages/newtab-events'
 import { cacheProjectGitSurfaceStatus } from '@renderer/features/tabs/internal-pages/project-git-surface-state'
+import { getProjectLabel } from '@renderer/features/tabs/lib/project-label'
 import { toAttachProjectWorkspaceOptions } from '@renderer/features/workspaces/lib/workspace-metadata'
 import type { NativeBrowserShellTabsSource } from '@renderer/features/native-shell/native-browser-shell-tabs-source'
 import {
@@ -51,11 +52,6 @@ export interface RendererNewtabAttachmentHost {
 
 export interface RendererNewtabAttachmentConversationService {
   detachProjectFromBrowserTab: (browserTabId: number) => void
-}
-
-function getProjectLabel(projectPath: string): string {
-  const normalized = projectPath.replace(/[\\/]+$/, '')
-  return normalized.split(/[\\/]/).pop() || projectPath
 }
 
 /**

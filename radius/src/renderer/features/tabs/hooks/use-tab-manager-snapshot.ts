@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { mayHaveUrlScheme } from '../../../../shared/radius-core-surfaces/urls.ts'
+import { extensionIdFromChromeExtensionUrl } from '../lib/chrome-extension-url.ts'
 import type { BrowserState, BrowserTab } from './use-contentview-runtime.ts'
 import {
   EMPTY_TAB_SLOTS,
@@ -106,18 +106,6 @@ function readNativeBoolean(
 ): boolean {
   const value = readNativeValue(allowRead, read)
   return typeof value === 'boolean' ? value : fallback
-}
-
-function extensionIdFromChromeExtensionUrl(url: string | undefined): string | null {
-  if (!url || !mayHaveUrlScheme(url, 'chrome-extension')) return null
-  try {
-    const parsed = new URL(url)
-    return parsed.protocol === 'chrome-extension:' && parsed.hostname
-      ? parsed.hostname
-      : null
-  } catch {
-    return null
-  }
 }
 
 function getWebContentsFavicons(

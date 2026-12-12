@@ -10,6 +10,7 @@ import type {
   BrowserTabDisplayTitleSource,
   BrowserTabFaviconStatus,
 } from '../lib/browser-tab-display-metadata'
+import { extensionIdFromChromeExtensionUrl } from '../lib/chrome-extension-url'
 import { tabTitleOverrideFromMetadata } from '../lib/tab-title-override-metadata'
 import {
   ensureSavedPageFaviconDataUri,
@@ -103,18 +104,6 @@ function browserTabIdForHandle(handle: WebContentsHandle | null | undefined): nu
       Number.isFinite(identity.browserTabId) &&
       identity.browserTabId > 0
       ? identity.browserTabId
-      : null
-  } catch {
-    return null
-  }
-}
-
-function extensionIdFromChromeExtensionUrl(url: string | undefined): string | null {
-  if (!url || !mayHaveUrlScheme(url, 'chrome-extension')) return null
-  try {
-    const parsed = new URL(url)
-    return parsed.protocol === 'chrome-extension:' && parsed.hostname
-      ? parsed.hostname
       : null
   } catch {
     return null

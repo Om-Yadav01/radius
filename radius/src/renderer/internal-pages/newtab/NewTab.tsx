@@ -89,6 +89,7 @@ import {
 import { applyInternalPageAppearance } from '@renderer/lib/internal-pages/theme'
 import { dragEventContainsFiles, isDragEventInsideCurrentTarget } from '@renderer/shared/lib/drag-event-files'
 import { useContentViewPage } from '@renderer/lib/internal-pages/use-content-view-page'
+import { getProjectLabel } from '@renderer/features/tabs/lib/project-label'
 import { resolveSurfaceWorktreeStatus } from '@renderer/features/tabs/lib/workspace-tab-descriptor'
 import { NewtabMenuAnchor } from './components/newtab-menu-anchor'
 import { NewtabModelMenu } from './components/newtab-model-menu'
@@ -199,11 +200,6 @@ function readNewtabModelCatalog(
 
 function createAttachedFileId(): string {
   return `newtab-file-${crypto.randomUUID()}`
-}
-
-function getProjectLabel(projectPath: string): string {
-  const normalized = projectPath.replace(/[\\/]+$/, '')
-  return normalized.split(/[\\/]/).pop() || projectPath
 }
 
 function createAttachedFilesFromNames(fileNames: string[]): NewtabAttachedFile[] {

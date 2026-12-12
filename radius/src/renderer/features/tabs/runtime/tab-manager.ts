@@ -28,13 +28,13 @@ import { respondToBrowserSurfacePrompt } from '../../browser-surfaces/browser-su
 import { requestContentViewHtmlFullscreenSync } from '../../contentview/lib/html-fullscreen-events'
 import { installRadiusCoreSurfaceHostApiBridge } from '../../radius-core-surfaces/host-api-bridge'
 import { metadataWithRadiusCoreSurfaceInstance } from '../../../../shared/radius-core-surfaces/surface-metadata.ts'
-import { mayHaveUrlScheme } from '../../../../shared/radius-core-surfaces/urls.ts'
 import { refreshFaviconDataUri } from '@renderer/shared/lib/favicon-cache'
 import {
   benchmarkTime,
   recordBenchmarkDuration,
   recordBenchmarkEvent,
 } from '../lib/benchmark-diagnostics.ts'
+import { extensionIdFromChromeExtensionUrl } from '../lib/chrome-extension-url'
 import {
   BROWSER_PASSWORD_SAVE_REQUEST_EVENT,
   type BrowserPasswordSavePromptRequest,
@@ -796,18 +796,6 @@ function isChromeWebStoreUrl(url: string | undefined): boolean {
     return parsed.hostname === 'chromewebstore.google.com'
   } catch {
     return false
-  }
-}
-
-function extensionIdFromChromeExtensionUrl(url: string | undefined): string | null {
-  if (!url || !mayHaveUrlScheme(url, 'chrome-extension')) return null
-  try {
-    const parsed = new URL(url)
-    return parsed.protocol === 'chrome-extension:' && parsed.hostname
-      ? parsed.hostname
-      : null
-  } catch {
-    return null
   }
 }
 
